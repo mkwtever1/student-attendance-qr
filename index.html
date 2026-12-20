@@ -184,11 +184,10 @@ function warmUpConnection() {
   };
 
   script.src =
-    API_URL +
-    "?action=scan" +
-    "&serial=__WARMUP__" +
-    "&callback=" + callbackName +
-    "&t=" + Date.now();
+  API_URL +
+  "?action=ping" +
+  "&callback=" + callbackName +
+  "&t=" + Date.now();
 
   script.onerror = function() {
     delete window[callbackName];
